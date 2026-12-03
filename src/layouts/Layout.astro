@@ -3,13 +3,14 @@
 import "../styles/styles.css";
 import { ClientRouter } from "astro:transitions";
 import ScrollTopButton from "../components/ScrollTop.astro";
+import { Icon } from "astro-icon/components";
 
 const currentYear = new Date().getFullYear();
 
 // 1. Detectamos el idioma actual de la URL automáticamente gracias a Astro
 const lang = Astro.currentLocale || "en";
 
- const { frontmatter, entry } = Astro.props;
+const { frontmatter, entry } = Astro.props;
 const atUri = frontmatter?.atUri || entry?.data?.atUri;
 const fediverseCreator =
     frontmatter?.fediverseCreator || "@nekoprogram@tkz.one";
@@ -86,10 +87,7 @@ const t = translations[lang as keyof typeof translations] || translations.en;
         <meta property="og:type" content="article" />
         <meta property="og:url" content={Astro.url} />
 
-        <meta
-            property="og:image"
-            content={new URL(pageImage, Astro.site)}
-        />
+        <meta property="og:image" content={new URL(pageImage, Astro.site)} />
         <meta name="twitter:card" content="summary_large_image" />
         <ClientRouter />
     </head>
@@ -98,7 +96,14 @@ const t = translations[lang as keyof typeof translations] || translations.en;
             <header>
                 <div id="title-container">
                     <h1>Nekoprogram</h1>
-                    <h4>GitHub.io Page</h4>
+                    <div style="display: flex; align-items: center; gap:1px;">
+                        <h4>GitHub.io Page</h4>
+                        <h5>
+                            Powered by <Icon name="simple-icons:astro" /><a
+                                href="https://astro.build/"
+                                target="_blank">Astro</a>
+                        </h5>
+                    </div>
                     <p style="font-size: 0.8em; color: #ebcdf8;">
                         {t.nostr}
                         <!-- Texto dinámico -->

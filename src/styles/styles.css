@@ -67,7 +67,7 @@ header {
     text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
 }
 
-#title-container h4 {
+#title-container h4 , h5 {
     color: #888;
     font-weight: normal;
 }
