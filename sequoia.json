@@ -1,7 +1,7 @@
 {
   "$schema": "https://tangled.org/stevedylan.dev/sequoia/raw/main/sequoia.schema.json",
   "siteUrl": "https://nekoprogram.github.io",
-  "contentDir": "./content",
+  "contentDir": "./",
   "outputDir": "./dist",
   "publicationUri": "at://did:plc:osxkkjbh7ownrbtkoo2lqlmf/site.standard.publication/3mqws3rspy624",
   "publishContent": true

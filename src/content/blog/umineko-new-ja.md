@@ -1,11 +1,15 @@
 ---
-title: "『うみねこのなく頃に』新作アニメ発表！"
-description: "ようこそ、再び六軒島へ"
-date: 2026-12-03
-tags: ["anime", "umineko", "news"]
-lang: "ja"
-fediverseCreator: "@nekoprogram@tkz.one"
-coverImage: "/Umineko_2026_PV_Announced.jpg"
+title: 『うみねこのなく頃に』新作アニメ発表！
+description: ようこそ、再び六軒島へ
+date: '2026-12-03'
+tags:
+  - anime
+  - umineko
+  - news
+lang: ja
+fediverseCreator: '@nekoprogram@tkz.one'
+coverImage: /Umineko_2026_PV_Announced.jpg
+atUri: at://did:plc:osxkkjbh7ownrbtkoo2lqlmf/site.standard.document/3n3r4v3arek2w
 ---
 
 17年ぶり！『うみねこのなく頃に』の新作アニメが制作決定！
