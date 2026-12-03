@@ -16,9 +16,9 @@ const { lang } = Astro.params;
 
 // 2. Traducciones rápidas para la interfaz básica
 const ui = {
-    es: { title: "Sobre Mí", back: "Volver al inicio" },
-    en: { title: "About Me", back: "Back to home" },
-    ja: { title: "私について", back: "ホームに戻る" }
+    es: { title: "Sobre Mí", back: "Volver al inicio", computerp1:"Empecé a programar cunado tenía 10 años" },
+    en: { title: "About Me", back: "Back to home", computerp1: "I started to code when I was 10 years old" },
+    ja: { title: "私について", back: "ホームに戻る",computerp1:"10歳の時にプログラミングを始めました" }
 };
 
 const t = ui[lang as keyof typeof ui] || ui.en;
@@ -31,7 +31,7 @@ const t = ui[lang as keyof typeof ui] || ui.en;
         </header>
 
         <div id="text">
-            <p>I started to code when I was 10 years old.</p>
+            <p>{t.computerp1}</p>
             <p>That was my first experience with computers.</p>
             <p>
                 My first computer was an ASUS EEE PC 1015PX. Before that, a
