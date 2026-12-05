@@ -15,6 +15,11 @@ const atUri = frontmatter?.atUri || entry?.data?.atUri;
 const fediverseCreator =
     frontmatter?.fediverseCreator || "@nekoprogram@tkz.one";
 const pageImage = frontmatter?.coverImage || "/img/nekoprogram.jpeg";
+
+const rssPath = lang === "en" ? "rss.xml" : `${lang}/rss.xml`;
+const rssHref = Astro.site ? new URL(rssPath, Astro.site).href : `/${rssPath}`;
+const rssTitle = `Nekoprogram Blog (${lang.toUpperCase()})`;
+
 // 2. Definimos los textos para cada idioma
 const translations = {
     en: {
@@ -89,6 +94,7 @@ const t = translations[lang as keyof typeof translations] || translations.en;
 
         <meta property="og:image" content={new URL(pageImage, Astro.site)} />
         <meta name="twitter:card" content="summary_large_image" />
+        <link rel="alternate" type="application/rss+xml" title={rssTitle} href={rssHref} />
         <ClientRouter />
     </head>
     <body>
