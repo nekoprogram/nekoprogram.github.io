@@ -94,14 +94,18 @@ const t = translations[lang as keyof typeof translations] || translations.en;
     <body>
         <main class="share-tech-mono-regular">
             <header>
-                <div id="title-container">
+                 <div id="title-container">
                     <h1>Nekoprogram</h1>
-                    <div style="display: flex; align-items: center; gap:1px;">
-                        <h4>GitHub.io Page</h4>
-                        <h5>
-                            Powered by <Icon name="simple-icons:astro" /><a
+                    <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;">
+                        <h4 style="margin: 0;">GitHub.io Page</h4>
+                        <h5 style="margin: 0; display: inline-flex; align-items: center; gap: 4px; font-weight: normal;">
+                            Powered by
+                            <Icon name="simple-icons:astro" />
+                            <a
                                 href="https://astro.build/"
-                                target="_blank">Astro</a>
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >Astro</a>
                         </h5>
                     </div>
                     <p style="font-size: 0.8em; color: #ebcdf8;">
@@ -109,22 +113,20 @@ const t = translations[lang as keyof typeof translations] || translations.en;
                         <!-- Texto dinámico -->
                     </p>
                     <p class="main-site-notice">
-                        {t.mainSite}
+                        {t.mainSite}{" "}
                         <a
                             id="nekoweb-link"
                             href="https://nekoprogram.nekoweb.org"
                             target="_blank"
                             rel="noopener noreferrer"
-                            >nekoprogram.nekoweb.org 🌐</a
-                        >
-                        {t.alsoIn}
+                        >nekoprogram.nekoweb.org 🌐</a>{" "}
+                        {t.alsoIn}{" "}
                         <a
                             id="neocities-link"
                             href="https://nekoprogram.neocities.org"
                             target="_blank"
                             rel="noopener noreferrer"
-                            >nekoprogram.neocities.org 🌐</a
-                        >
+                        >nekoprogram.neocities.org 🌐</a>
                     </p>
                 </div>
 
