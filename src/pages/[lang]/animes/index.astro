@@ -60,13 +60,27 @@ const ui = {
         back: "ホームに戻る",
     },
     ca: {
-        title: "Els meus Animis Favorits",
-        subtitle: "Registres recuperats de MyAnimeList i xarxes locals",
+        title: "Els meus animes preferits",
+        subtitle: "Registres recuperats de MyAnimeList i de xarxes locals.",
         back: "Tornar a l'inici",
+        synopsis: "Sinopsi:",
+        coverAlt: "Portada de"
     }
 };
 
 const t = ui[lang as keyof typeof ui] || ui.en;
+const synopsisLabel = {
+    es: "SINOPSIS:",
+    en: "SYNOPSIS:",
+    ja: "あらすじ：",
+    ca: "Sinopsi:",
+}[lang as keyof typeof ui];
+const coverAlt = {
+    es: "Portada de",
+    en: "Cover of",
+    ja: "カバー：",
+    ca: "Portada de",
+}[lang as keyof typeof ui];
 ---
 
 <Layout title={t.title}>
@@ -82,7 +96,7 @@ const t = ui[lang as keyof typeof ui] || ui.en;
                         {anime.data.image && (
                             <Image
                                 src={anime.data.image}
-                                alt={`Portada de ${anime.data.title}`}
+                                alt={`${coverAlt} ${anime.data.title}`}
                                 width={120}
                                 height={180}
                                 class="anime-cover"
@@ -115,7 +129,7 @@ const t = ui[lang as keyof typeof ui] || ui.en;
                         </div>
 
                         <div class="sinopsis-content">
-                            <h4 class="sinopsis-title"> SINOPSIS: </h4>
+                            <h4 class="sinopsis-title">{synopsisLabel}</h4>
                             <Content />
                         </div>
                     </section>

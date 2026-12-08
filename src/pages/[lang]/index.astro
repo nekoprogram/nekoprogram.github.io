@@ -81,10 +81,10 @@ const ui = {
     welcome: "Benvingut al meu Github.io",
     favAnime: "Animes Preferits",
     seeAnime: "Veure la pàgina d'animes",
-    aboutMe: "Sobre Mi",
+    aboutMe: "Sobre mi",
     dateFormat: "ca-ES",
-    contentwithTag: "Contingut(s) amb etiqueta(tes)",
-    defunctInstance: "Instància Tancada DEP",
+    contentwithTag: "Continguts amb etiquetes",
+    defunctInstance: "Instància tancada. Descansa en pau.",
     linksTitle: "Enllaços",
     deadLink: "Enllaç trencat / Caigut",
 },
@@ -150,7 +150,7 @@ const t = ui[lang as keyof typeof ui] || ui.en;
                         href="https://github.com/nekoprogram"
                         target="_blank"><Icon name="simple-icons:github" /></a>
                 </h3>
-                <i>A cyber cat Nyan &gt;.&lt;</i>
+                <i>{lang === "ca" ? "Una gata cibernètica, nyan &gt;.&lt;" : "A cyber cat Nyan &gt;.&lt;"}</i>
                 {/* Enlace de "About Me" corregido */}
                 <a href={`/${lang}/about`}>&nbsp;{t.aboutMe}</a>
                 <h3>{t.linksTitle}</h3>
@@ -174,7 +174,7 @@ const t = ui[lang as keyof typeof ui] || ui.en;
                                 name="simple-icons:mastodon"
                                 style="width: 20px; vertical-align: middle; margin-right: 5px;"
                             />
-                            Mastodon (Spanish Only)
+                            {lang === "ca" ? "Mastodon (només en castellà)" : "Mastodon (Spanish Only)"}
                         </a>
                     </li>
                     <li>
@@ -211,7 +211,7 @@ const t = ui[lang as keyof typeof ui] || ui.en;
                             
                         />
                         <span class="text"
-                            >Burggit (Alt. Misskey. Fork of Misskey)</span
+                            >{lang === "ca" ? "Burggit (alternativa i derivació de Misskey)" : "Burggit (Alt. Misskey. Fork of Misskey)"}</span
                         >
                         <span id="grave"> {t.defunctInstance} 2026 (410 Gone)</span>
                     </li>

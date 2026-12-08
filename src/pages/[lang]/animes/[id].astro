@@ -30,12 +30,18 @@ interface Props {
 const { entry } = Astro.props as Props;
 const { lang } = Astro.params;
 const { Content } = await render(entry); // Convierte el Markdown en HTML funcional
+const backLabels = {
+  ca: "Tornar als animes",
+  en: "Back to Animes",
+  es: "Volver a los animes",
+  ja: "アニメ一覧に戻る",
+};
 ---
 
 <Layout title={entry.data.title}>
   <article style="max-width: 800px; margin: 0 auto; padding: 20px;">
     <a href={`/${lang}/animes`} style="display: inline-flex; align-items: center; text-decoration: none; color: #888; margin-bottom: 20px;">
-      ← Back to Animes
+      ← {backLabels[lang as keyof typeof backLabels] || backLabels.ca}
     </a>
 
     <h1>{entry.data.title}</h1>
