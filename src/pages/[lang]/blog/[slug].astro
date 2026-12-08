@@ -28,7 +28,8 @@ const { Content } = await render(entry);
 const ui = {
   es: { back: "Volver al inicio", format: "es-ES" },
   en: { back: "Back to Home", format: "en-US" },
-  ja: { back: "ホームに戻る", format: "ja-JP" }
+  ja: { back: "ホームに戻る", format: "ja-JP" },
+  ca: { back: "Tornar a l'inici",format:"ca-CA"},
 };
 const t = ui[lang as keyof typeof ui] || ui.en;
 ---

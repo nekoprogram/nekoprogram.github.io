@@ -9,6 +9,8 @@ export function getStaticPaths() {
         { params: { lang: "es" } },
         { params: { lang: "en" } },
         { params: { lang: "ja" } },
+        { params: { lang: 'ca' }},
+
     ];
 }
 
@@ -57,6 +59,11 @@ const ui = {
         subtitle: "MyAnimeListおよびローカルネットワークから取得されたレコード。",
         back: "ホームに戻る",
     },
+    ca: {
+        title: "Els meus Animis Favorits",
+        subtitle: "Registres recuperats de MyAnimeList i xarxes locals",
+        back: "Tornar a l'inici",
+    }
 };
 
 const t = ui[lang as keyof typeof ui] || ui.en;

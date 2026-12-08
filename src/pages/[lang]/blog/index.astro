@@ -8,6 +8,7 @@ export function getStaticPaths() {
     { params: { lang: 'es' } },
     { params: { lang: 'en' } },
     { params: { lang: 'ja' } },
+    { params: { lang: 'ca' } },
   ];
 }
 
@@ -28,7 +29,8 @@ const filteredPosts = allPosts
 const ui = {
   es: { title: "Mi Blog", noPosts: "No hay publicaciones aún...", back: "Volver al inicio", dateFormat: "es-ES" },
   en: { title: "My Blog", noPosts: "No posts yet...", back: "Back to home", dateFormat: "en-US" },
-  ja: { title: "ブログ", noPosts: "まだ投稿はありません...", back: "ホームに戻る", dateFormat: "ja-JP" }
+  ja: { title: "ブログ", noPosts: "まだ投稿はありません...", back: "ホームに戻る", dateFormat: "ja-JP" },
+  ca: { title: "El meu blog", noPosts: "No hi ha publicacions encara...", back: "Tornar a l'inici", dateFormat: "es-ES" }
 };
 
 const t = ui[lang as keyof typeof ui] || ui.en;

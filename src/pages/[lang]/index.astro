@@ -10,6 +10,7 @@ export function getStaticPaths() {
         { params: { lang: "es" } },
         { params: { lang: "en" } },
         { params: { lang: "ja" } },
+        { params: { lang: "ca" } },
     ];
 }
 
@@ -73,6 +74,20 @@ const ui = {
         linksTitle: "リンク",
         deadLink: "デッドリンク / リンク切れ",
     },
+    ca: {
+    blogTitle: "Publicacions del Blog",
+    noPosts: "Encara no hi ha publicacions...",
+    more: "Veure'n més",
+    welcome: "Benvingut al meu Github.io",
+    favAnime: "Animes Preferits",
+    seeAnime: "Veure la pàgina d'animes",
+    aboutMe: "Sobre Mi",
+    dateFormat: "ca-ES",
+    contentwithTag: "Contingut(s) amb etiqueta(tes)",
+    defunctInstance: "Instància Tancada DEP",
+    linksTitle: "Enllaços",
+    deadLink: "Enllaç trencat / Caigut",
+},
 };
 
 const t = ui[lang as keyof typeof ui] || ui.en;
