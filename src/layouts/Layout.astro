@@ -7,8 +7,7 @@ import { Icon } from "astro-icon/components";
 
 const currentYear = new Date().getFullYear();
 
-// 1. Detectamos el idioma actual de la URL automáticamente gracias a Astro
-const lang = Astro.currentLocale || "en";
+const lang = Astro.currentLocale || Astro.params.lang || "ca";
 
 const { frontmatter, entry } = Astro.props;
 const atUri = frontmatter?.atUri || entry?.data?.atUri;
@@ -16,13 +15,24 @@ const fediverseCreator =
     frontmatter?.fediverseCreator || "@nekoprogram@tkz.one";
 const pageImage = frontmatter?.coverImage || "/img/nekoprogram.jpeg";
 
-const rssPath = lang === "en" ? "rss.xml" : `${lang}/rss.xml`;
+const rssPath = `${lang}/rss.xml`;
 const rssHref = Astro.site ? new URL(rssPath, Astro.site).href : `/${rssPath}`;
-const rssTitle = `Nekoprogram Blog (${lang.toUpperCase()})`;
+const rssTitle = {
+    ca: "Canal RSS del blog de Nekoprogram",
+    en: "Nekoprogram Blog RSS",
+    es: "Canal RSS del blog de Nekoprogram",
+    ja: "NekoprogramブログのRSS",
+}[lang as "ca" | "en" | "es" | "ja"] || "Canal RSS del blog de Nekoprogram";
 
 // 2. Definimos los textos para cada idioma
 const translations = {
     en: {
+        siteTitle: "Nekoprogram Blog",
+        siteDescription: "Nekoprogram personal blog",
+        pageLabel: "GitHub.io Page",
+        poweredBy: "Powered by",
+        language: "Language",
+        imageAlt: "A girl wearing a pink kigurumi, sitting at her computer with a drink.",
         nostr: "I can't use nekoweb to verify me in nostr. Verification in nostr is using this github.io page.",
         mainSite: "Main website:",
         rights: "All rights reserved.",
@@ -31,6 +41,12 @@ const translations = {
         alsoIn: "Also in",
     },
     es: {
+        siteTitle: "Blog de Nekoprogram",
+        siteDescription: "Blog personal de Nekoprogram",
+        pageLabel: "Página de GitHub.io",
+        poweredBy: "Desarrollado con",
+        language: "Idioma",
+        imageAlt: "Una chica con un kigurumi rosa sentada frente a su ordenador con una bebida.",
         nostr: "No puedo usar nekoweb para verificarme en nostr. La verificación en nostr usa esta página de github.io.",
         mainSite: "Sitio web principal:",
         rights: "Todos los derechos reservados.",
@@ -39,6 +55,12 @@ const translations = {
         alsoIn: "También en",
     },
     ja: {
+        siteTitle: "Nekoprogram ブログ",
+        siteDescription: "Nekoprogramの個人ブログ",
+        pageLabel: "GitHub.io ページ",
+        poweredBy: "Powered by",
+        language: "言語",
+        imageAlt: "ピンクの着ぐるみを着た女の子が、飲み物を置いてパソコンの前に座っています。",
         nostr: "Nostrでの認証にnekowebが使えないため、このgithub.ioページを使用しています。",
         mainSite: "メインウェブサイト:",
         rights: "All rights reserved.",
@@ -47,6 +69,12 @@ const translations = {
         alsoIn: "また、",
     },
     ca: {
+        siteTitle: "Blog de Nekoprogram",
+        siteDescription: "El blog personal de Nekoprogram",
+        pageLabel: "Pàgina de GitHub.io",
+        poweredBy: "Amb tecnologia",
+        language: "Idioma",
+        imageAlt: "Una noia amb un pijama kigurumi rosa seu davant de l'ordinador amb una beguda.",
         nostr: "No puc fer servir nekoweb per verificar-me a nostr. La verificació a nostr fa servir aquesta pàgina de github.io.",
         mainSite: "Lloc web principal:",
         rights: "Tots els drets reservats.",
@@ -57,7 +85,7 @@ const translations = {
 };
 
 // 3. Elegimos el texto correcto según el idioma actual
-const t = translations[lang as keyof typeof translations] || translations.en;
+const t = translations[lang as keyof typeof translations] || translations.ca;
 ---
 
 <!doctype html>
@@ -66,7 +94,7 @@ const t = translations[lang as keyof typeof translations] || translations.en;
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>{frontmatter?.title || "Nekoprogram Blog"}</title>
+        <title>{frontmatter?.title || t.siteTitle}</title>
 
         <!-- ETIQUETA DEL FEDIVERSO -->
         <meta name="fediverse:creator" content={fediverseCreator} />
@@ -91,11 +119,11 @@ const t = translations[lang as keyof typeof translations] || translations.en;
         <link href="https://tkz.one/@nekoprogram" rel="me" />
         <meta
             property="og:title"
-            content={frontmatter?.title || "Nekoprogram GitHub Page (Blog)"}
+            content={frontmatter?.title || t.siteTitle}
         />
         <meta
             property="og:description"
-            content={frontmatter?.description || "Nekoprogram Personal Blog"}
+            content={frontmatter?.description || t.siteDescription}
         />
         <meta property="og:type" content="article" />
         <meta property="og:url" content={Astro.url} />
@@ -111,9 +139,9 @@ const t = translations[lang as keyof typeof translations] || translations.en;
                  <div id="title-container">
                     <h1>Nekoprogram</h1>
                     <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;">
-                        <h4 style="margin: 0;">GitHub.io Page</h4>
+                         <h4 style="margin: 0;">{t.pageLabel}</h4>
                         <h5 style="margin: 0; display: inline-flex; align-items: center; gap: 4px; font-weight: normal;">
-                            Powered by
+                             {t.poweredBy}
                             <Icon name="simple-icons:astro" />
                             <a
                                 href="https://astro.build/"
@@ -122,6 +150,15 @@ const t = translations[lang as keyof typeof translations] || translations.en;
                             >Astro</a>
                         </h5>
                     </div>
+                    <label class="language-selector">
+                        <span>{t.language}</span>
+                        <select id="language-selector">
+                            <option value="/ca/" selected={lang === "ca"}>Català</option>
+                            <option value="/en/" selected={lang === "en"}>English</option>
+                            <option value="/ja/" selected={lang === "ja"}>日本語</option>
+                            <option value="/es/" selected={lang === "es"}>Español</option>
+                        </select>
+                    </label>
                     <p style="font-size: 0.8em; color: #ebcdf8;">
                         {t.nostr}
                         <!-- Texto dinámico -->
@@ -146,7 +183,7 @@ const t = translations[lang as keyof typeof translations] || translations.en;
 
                 <img
                     src="/img/nekoprogram.jpeg"
-                    alt="My image. A girl with a pink Kigurumi with a soda in front on her computer. The girl is from Needy Girl Overdose named Ame-chan or K-Angel"
+                    alt={t.imageAlt}
                 />
             </header>
 
@@ -166,3 +203,12 @@ const t = translations[lang as keyof typeof translations] || translations.en;
         <ScrollTopButton />
     </body>
 </html>
+
+<script>
+    document.addEventListener("change", (event) => {
+        const target = event.target;
+        if (target instanceof HTMLSelectElement && target.id === "language-selector") {
+            window.location.href = target.value;
+        }
+    });
+</script>

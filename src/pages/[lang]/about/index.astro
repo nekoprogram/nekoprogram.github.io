@@ -1,7 +1,6 @@
 ---
 // src/pages/[lang]/about/index.astro
 import Layout from "../../../layouts/Layout.astro";
-import { Image } from "astro:assets";
 
 // 1. OBLIGATORIO: Le decimos a Astro que genere esta página para los 3 idiomas
 export function getStaticPaths() {
@@ -17,13 +16,46 @@ const { lang } = Astro.params;
 
 // 2. Traducciones rápidas para la interfaz básica
 const ui = {
-    es: { title: "Sobre Mí", back: "Volver al inicio", computerp1:"Empecé a programar cunado tenía 10 años" },
+    es: { title: "Sobre mí", back: "Volver al inicio", computerp1: "Empecé a programar cuando tenía 10 años" },
     en: { title: "About Me", back: "Back to home", computerp1: "I started to code when I was 10 years old" },
-    ja: { title: "私について", back: "ホームに戻る",computerp1:"10歳の時にプログラミングを始めました" },
-    ca: { title: "Sobre Mi", back: "Tornar a l'inici",computerp1:"" }
+    ja: { title: "私について", back: "ホームに戻る", computerp1: "10歳の時にプログラミングを始めました" },
+    ca: { title: "Sobre mi", back: "Tornar a l'inici", computerp1: "Vaig començar a programar quan tenia 10 anys." }
 };
 
 const t = ui[lang as keyof typeof ui] || ui.en;
+const copy = lang === "ca"
+    ? {
+        firstExperience: "Aquella va ser la meva primera experiència amb els ordinadors.",
+        firstComputers: "El meu primer ordinador va ser un ASUS EEE PC 1015PX. Abans d'això, un familiar tenia un Compaq Presario i, molt abans, el seu primer ordinador havia estat un Fujitsu Siemens SCENIC xB de segona mà. Jo era massa petit i no en tinc records clars; només recordo que em van dir que no podia connectar-me a Internet perquè no hi havia cap cable. En realitat, em protegien perquè no volien que navegués per la xarxa: tenia cinc o sis anys.",
+        asus: "Tornant a l'ASUS EEE PC: encara funciona, però justet. El carregador es va espatllar, vaig haver de canviar-ne la bateria i, tot i que ara té un SSD, ja no el faig servir perquè el processador s'escalfa molt, el teclat comença a fallar i la pantalla és molt petita. Ara tinc un ordinador de sobretaula molt més potent.",
+        memory: "La meva versió de l'ordinador era especial: tenia 2 GB de RAM en comptes d'1 GB!",
+        currentPc: "El meu ordinador actual",
+        component: "Component",
+        value: "Valor",
+        motherboard: "Placa base",
+        case: "Caixa de l'ordinador",
+        retired: "El meu antic Ryzen 1700 de primera generació —un dels primers models que es van llançar— es va jubilar fa poc, el 06-06-2026 (2017–2026).",
+        farewell: "Descansa en pau, estimat processador 1700",
+        butterfly: "Sí, és una referència a",
+        computerAlt: "Una noia d'anime amb un ordinador i un llibre de programació",
+        cpuAlt: "Un terminal que mostra el canvi de processador"
+    }
+    : {
+        firstExperience: "That was my first experience with computers.",
+        firstComputers: "My first computer was an ASUS EEE PC 1015PX. Before that, a relative's computer was a Compaq Presario and, at the very beginning, their first computer was a second-hand Fujitsu Siemens SCENIC xB. But I was too young and I don't have clear memories, only that my relative told me I couldn’t go online because there was no cable—but really, they were just protecting me because they didn’t want me to surf the web (I was 5 or 6 years old).",
+        asus: "Getting back to the Asus EEE PC—it still works, but barely. The charger broke, the battery had to be replaced, and even though it has an SSD now, I don’t use it anymore because the processor gets really hot, the keyboard has started to malfunction, and the screen is tiny. I have another desktop computer that’s much more powerful.",
+        memory: "My version of the PC was special; it had 2GB of RAM instead of 1GB!",
+        currentPc: "My current PC",
+        component: "Component Name",
+        value: "Value",
+        motherboard: "MotherBoard",
+        case: "PC CASE",
+        retired: "My old first-generation Ryzen 1700—one of the first models released—retired not long ago (2026-06-06) (2017–2026).",
+        farewell: "Sleep peacefully, my most beloved CPU, 1700",
+        butterfly: "Yes, it's a",
+        computerAlt: "A cute anime girl with a computer and a programming book",
+        cpuAlt: "A terminal showing CPU change"
+    };
 ---
 
 <Layout title={t.title}>
@@ -34,28 +66,15 @@ const t = ui[lang as keyof typeof ui] || ui.en;
 
         <div id="text">
             <p>{t.computerp1}</p>
-            <p>That was my first experience with computers.</p>
+            <p>{copy.firstExperience}</p>
             <p>
-                My first computer was an ASUS EEE PC 1015PX. Before that, a
-                relative's computer was a Compaq Presario and, at the very
-                beginning, their first computer was a second-hand Fujitsu
-                Siemens SCENIC xB. But I was too young and I don't have clear
-                memories, only that my relative told me I couldn’t go online
-                because there was no cable—but really, they were just protecting
-                me because they didn’t want me to surf the web (I was 5 or 6
-                years old).
+                {copy.firstComputers}
             </p>
             <p>
-                Getting back to the Asus EEE PC—it still works, but barely. The
-                charger broke, the battery had to be replaced, and even though
-                it has an SSD now, I don’t use it anymore because the processor
-                gets really hot, the keyboard has started to malfunction, and
-                the screen is tiny. I have another desktop computer that’s much
-                more powerful.
+                {copy.asus}
             </p>
             <p style="color:#ebcdf8">
-                My version of the PC was special; it had 2GB of RAM instead of
-                1GB!
+                {copy.memory}
             </p>
             <div class="containerpc">
                 <div class="card-computer">
@@ -88,15 +107,15 @@ const t = ui[lang as keyof typeof ui] || ui.en;
                 <img
                     src="/img/cute_pc_girl.png"
                     class="no-radius"
-                    alt="A cute anime girl with a computer and a programming book"
+                    alt={copy.computerAlt}
                 />
-                <h3>My current PC</h3>
+                <h3>{copy.currentPc}</h3>
             </header>
             <table>
                 <tbody>
                     <tr>
-                        <th>Component Name</th>
-                        <th>Value</th>
+                        <th>{copy.component}</th>
+                        <th>{copy.value}</th>
                     </tr>
                     <tr>
                         <td>CPU</td>
@@ -107,7 +126,7 @@ const t = ui[lang as keyof typeof ui] || ui.en;
                         <td>Radeon RX 9060 XT</td>
                     </tr>
                     <tr>
-                        <td>MotherBoard</td>
+                        <td>{copy.motherboard}</td>
                         <td>Asus X370 Prime Pro</td>
                     </tr>
                     <tr>
@@ -119,22 +138,20 @@ const t = ui[lang as keyof typeof ui] || ui.en;
                         <td>Linux Mint Cinnammon 22.2 / Windows 11 (Dual Boot)</td>
                     </tr>
                     <tr>
-                        <td>PC CASE</td>
+                        <td>{copy.case}</td>
                         <td>Phanteks Enthoo Pro.</td>
                     </tr>
                 </tbody>
             </table>
             <div>
                 <p>
-                    My old first-generation <strong>Ryzen 1700 </strong>—one of the
-                    first models released— retired not long ago (2026-06-06) (2017–2026) 
+                    {copy.retired}
                 </p>
-                {/* Añadida la barra / inicial para que cargue desde public */}
-                <img src="/img/cpu_changed_1700_5700x.webp" alt="A terminal showing CPU change">
+                <img src="/img/cpu_changed_1700_5700x.webp" alt={copy.cpuAlt} />
             </div>
             <i>
-                Sleep peacefully, my most beloved CPU, 1700 (🦋<i style="color:red">
-                    Yes its an <a href="https://en.wikipedia.org/wiki/Umineko_When_They_Cry" target="_blank">Umineko</a> ref
+                {copy.farewell} (🦋<i style="color:red">
+                    {copy.butterfly} <a href="https://en.wikipedia.org/wiki/Umineko_When_They_Cry" target="_blank">Umineko</a>{lang === "ca" ? "" : " ref"}
                 </i>🦋)
             </i>
         </div>

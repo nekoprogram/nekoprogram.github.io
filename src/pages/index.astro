@@ -1,28 +1,15 @@
 ---
 // src/pages/index.astro
-import Layout from "../layouts/Layout.astro";
 ---
-
-<Layout title="Redirecting...">
-  <head slot="head">
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="refresh" content="0;url=/ca/" />
+    <title>Redirigint a Nekoprogram</title>
   </head>
-  
-  <div style="display: flex; justify-content: center; align-items: center; height: 50vh;">
-    <p>Loading... <a href="/ca/">Click here</a> si no redirige.</p>
-  </div>
-</Layout>
-
-<script is:inline>
-  // Si el JS del usuario dice que habla español o japonés, lo mandamos rápido antes de que actúe el meta de arriba
-  const userLang = navigator.language || navigator.userLanguage;
-  if (userLang.startsWith('es')) {
-    window.location.pathname = '/es/';
-  } else if (userLang.startsWith('ja')) {
-    window.location.pathname = '/ja/';
-  } else if (userLang.startsWith('ca')){
-    window.location.pathname = '/ca/';
-  } else {
-    window.location.pathname = '/ca/';
-  }
-</script>
+  <body>
+    <p>Redirigint a la versió catalana… <a href="/ca/">Feu clic aquí si no us hi redirigeix automàticament.</a></p>
+  </body>
+</html>

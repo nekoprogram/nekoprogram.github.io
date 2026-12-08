@@ -14,7 +14,7 @@ export async function getStaticPaths() {
   ];
   const uniqueTags = [...new Set(allTags)];
   
-  const languages = ['es', 'en', 'ja'];
+  const languages = ['ca', 'es', 'en', 'ja'];
 
   // Generamos la combinación de CADA idioma con CADA etiqueta única
   return languages.flatMap((lang) => {
@@ -33,7 +33,7 @@ export async function getStaticPaths() {
         if (animeLang) {
           return matchesTag && animeLang === lang;
         }
-        return matchesTag && (lang === 'es' || lang === 'en');
+        return matchesTag;
       });
 
       return {
@@ -63,12 +63,19 @@ const { posts, animes } = Astro.props as Props;
 const ui = {
     es: { back: "Volver al inicio", found: `Se encontraron ${posts.length} artículo(s) y ${animes.length} anime(s).`, blog: "Artículos del Blog", format: "es-ES" },
     en: { back: "Back to Home", found: `Found ${posts.length} article(s) and ${animes.length} anime(s).`, blog: "Blog Articles", format: "en-US" },
-    ja: { back: "ホームに戻る", found: `${posts.length}個の記事と${animes.length}個のアニメが見つかりました。`, blog: "ブログ記事", format: "ja-JP" }
+    ja: { back: "ホームに戻る", found: `${posts.length}個の記事と${animes.length}個のアニメが見つかりました。`, blog: "ブログ記事", format: "ja-JP" },
+    ca: { back: "Tornar a l'inici", found: `S'han trobat ${posts.length} article(s) i ${animes.length} anime(s).`, blog: "Articles del blog", format: "ca-ES" }
 };
 const t = ui[lang as keyof typeof ui] || ui.en;
+const pageTitle = {
+  ca: `Contingut amb l'etiqueta #${tag}`,
+  es: `Contenido con la etiqueta #${tag}`,
+  en: `Content labeled with #${tag}`,
+  ja: `タグ「#${tag}」のコンテンツ`,
+}[lang as 'ca' | 'es' | 'en' | 'ja'];
 ---
 
-<Layout title={`Content labeled with #${tag}`}>
+<Layout title={pageTitle}>
   <article>
     <a href={`/${lang}/`} class="back-link">
       <svg style="width: 16px; height: 16px; vertical-align: middle; margin-right: 5px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
