@@ -4,13 +4,13 @@ import astroIcon from 'astro-icon';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://nekoprogram.github.io',
+  site: 'https://nekoprogram.cat',
   integrations: [
     astroIcon()
   ],
   i18n: {
     defaultLocale: 'en',
-    locales: ['es', 'en', 'ja'],
+    locales: ['es', 'en', 'ja','ca'],
     routing: {
       prefixDefaultLocale: false, 
     },

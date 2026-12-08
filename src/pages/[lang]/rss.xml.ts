@@ -14,13 +14,24 @@ export async function GET(context: APIContext) {
     title: `Nekoprogram Blog (${lang.toUpperCase()})`,
     description: 'Nekoprogram Personal Blog',
     site: context.site!,
+    xmlns: {
+      content: 'http://purl.org/rss/1.0/modules/content/',
+    },
     items: posts.map((post) => {
       const slug = post.id.replace(/\.(md|mdx)$/i, '');
+      const rawCover = (post.data as { coverImage?: string }).coverImage;
+      const imageUrl = rawCover
+        ? new URL(rawCover.replace(/^\.\//, '/'), context.site!).href
+        : '';
+
       return {
         title: post.data.title,
         pubDate: post.data.date,
         description: post.data.description,
         link: `/${lang}/blog/${slug}/`,
+        customData: imageUrl
+          ? `<content:encoded><![CDATA[<p><img src="${imageUrl}" alt="${post.data.title}" /></p><p>${post.data.description}</p>]]></content:encoded>`
+          : '',
       };
     }),
   });
