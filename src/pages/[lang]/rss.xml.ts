@@ -3,16 +3,32 @@ import { getCollection } from 'astro:content';
 import type { APIContext } from 'astro';
 
 export function getStaticPaths() {
-  return [{ params: { lang: 'es' } }, { params: { lang: 'ja' } }];
+  return [
+    { params: { lang: 'ca' } },
+    { params: { lang: 'en' } },
+    { params: { lang: 'es' } },
+    { params: { lang: 'ja' } },
+  ];
 }
 
 export async function GET(context: APIContext) {
-  const lang = context.params.lang as 'es' | 'ja';
+  const lang = context.params.lang as 'ca' | 'en' | 'es' | 'ja';
   const posts = await getCollection('blog', (post) => post.data.lang === lang);
+  const title = {
+    ca: 'Blog de Nekoprogram',
+    en: 'Nekoprogram Blog',
+    es: 'Blog de Nekoprogram',
+    ja: 'Nekoprogramブログ',
+  }[lang];
 
   return rss({
-    title: `Nekoprogram Blog (${lang.toUpperCase()})`,
-    description: 'Nekoprogram Personal Blog',
+    title,
+    description: {
+      ca: 'El blog personal de Nekoprogram',
+      en: 'Nekoprogram personal blog',
+      es: 'Blog personal de Nekoprogram',
+      ja: 'Nekoprogramの個人ブログ',
+    }[lang],
     site: context.site!,
     xmlns: {
       content: 'http://purl.org/rss/1.0/modules/content/',
