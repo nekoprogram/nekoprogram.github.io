@@ -9,7 +9,7 @@ export default defineConfig({
     astroIcon()
   ],
   i18n: {
-    defaultLocale: 'en',
+    defaultLocale: 'ca',
     locales: ['es', 'en', 'ja','ca'],
     routing: {
       prefixDefaultLocale: false, 
