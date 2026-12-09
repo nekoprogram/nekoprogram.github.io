@@ -29,11 +29,10 @@ const translations = {
     en: {
         siteTitle: "Nekoprogram Blog",
         siteDescription: "Nekoprogram personal blog",
-        pageLabel: "GitHub.io Page",
+        pageLabel: "Nekoprogram Official Website",
         poweredBy: "Powered by",
         language: "Language",
         imageAlt: "A girl wearing a pink kigurumi, sitting at her computer with a drink.",
-        nostr: "I can't use nekoweb to verify me in nostr. Verification in nostr is using this github.io page.",
         mainSite: "Main website:",
         rights: "All rights reserved.",
         copyrightNotice:
@@ -43,11 +42,10 @@ const translations = {
     es: {
         siteTitle: "Blog de Nekoprogram",
         siteDescription: "Blog personal de Nekoprogram",
-        pageLabel: "Página de GitHub.io",
+        pageLabel: "Nekoprogram Sitio web oficial",
         poweredBy: "Desarrollado con",
         language: "Idioma",
         imageAlt: "Una chica con un kigurumi rosa sentada frente a su ordenador con una bebida.",
-        nostr: "No puedo usar nekoweb para verificarme en nostr. La verificación en nostr usa esta página de github.io.",
         mainSite: "Sitio web principal:",
         rights: "Todos los derechos reservados.",
         copyrightNotice:
@@ -57,11 +55,10 @@ const translations = {
     ja: {
         siteTitle: "Nekoprogram ブログ",
         siteDescription: "Nekoprogramの個人ブログ",
-        pageLabel: "GitHub.io ページ",
+        pageLabel: "Nekoprogram公式サイト",
         poweredBy: "Powered by",
         language: "言語",
         imageAlt: "ピンクの着ぐるみを着た女の子が、飲み物を置いてパソコンの前に座っています。",
-        nostr: "Nostrでの認証にnekowebが使えないため、このgithub.ioページを使用しています。",
         mainSite: "メインウェブサイト:",
         rights: "All rights reserved.",
         copyrightNotice:
@@ -71,11 +68,10 @@ const translations = {
     ca: {
         siteTitle: "Blog de Nekoprogram",
         siteDescription: "El blog personal de Nekoprogram",
-        pageLabel: "Pàgina de GitHub.io",
+        pageLabel: "Nekoprogram Sitio web oficial",
         poweredBy: "Amb tecnologia",
         language: "Idioma",
         imageAlt: "Una noia amb un pijama kigurumi rosa seu davant de l'ordinador amb una beguda.",
-        nostr: "No puc fer servir nekoweb per verificar-me a nostr. La verificació a nostr fa servir aquesta pàgina de github.io.",
         mainSite: "Lloc web principal:",
         rights: "Tots els drets reservats.",
         copyrightNotice:
@@ -159,10 +155,7 @@ const t = translations[lang as keyof typeof translations] || translations.ca;
                             <option value="/es/" selected={lang === "es"}>Español</option>
                         </select>
                     </label>
-                    <p style="font-size: 0.8em; color: #ebcdf8;">
-                        {t.nostr}
-                        <!-- Texto dinámico -->
-                    </p>
+                    
                     <p class="main-site-notice">
                         {t.mainSite}{" "}
                         <a
