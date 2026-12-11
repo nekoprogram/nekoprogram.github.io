@@ -158,16 +158,16 @@ const t = translations[lang as keyof typeof translations] || translations.ca;
                     <label class="language-selector">
                         <span>{t.language}</span>
                         <select id="language-selector">
-                            <option value="/ca/" selected={lang === "ca"}>
+                            <option value="ca" selected={lang === "ca"}>
                                 Català
                             </option>
-                            <option value="/en/" selected={lang === "en"}>
+                            <option value="en" selected={lang === "en"}>
                                 English
                             </option>
-                            <option value="/ja/" selected={lang === "ja"}>
+                            <option value="ja" selected={lang === "ja"}>
                                 日本語
                             </option>
-                            <option value="/es/" selected={lang === "es"}>
+                            <option value="es" selected={lang === "es"}>
                                 Español
                             </option>
                         </select>
@@ -221,13 +221,50 @@ const t = translations[lang as keyof typeof translations] || translations.ca;
 </html>
 
 <script>
-    document.addEventListener("change", (event) => {
+    import { navigate } from "astro:transitions/client";
+    document.addEventListener("change", async (event) => {
         const target = event.target;
         if (
             target instanceof HTMLSelectElement &&
             target.id === "language-selector"
         ) {
-            window.location.href = target.value;
+            const targetLang = target.value;
+            const currentPath = window.location.pathname;
+
+            // 1. Cambia la carpeta de idioma (/ca/ -> /en/)
+            let newPath = currentPath.replace(/^\/(ca|en|es|ja)(\/|$)/, `/${targetLang}$2`);
+
+            // 2. Si estamos dentro de un post de /blog/ o una ficha de /anime/ (no en el índice)
+            if (/^\/(ca|en|es|ja)\/(blog|anime)\/[^/]+/.test(newPath)) {
+                const baseSlug = newPath.replace(/-(ca|en|es|ja)(\/?)$/, "$2");
+                newPath = targetLang === "en"
+                    ? baseSlug
+                    : baseSlug.replace(/(\/?)$/, `-${targetLang}$1`);
+            }
+
+            if (newPath !== currentPath) {
+                try {
+                    const res = await fetch(newPath, { method: "HEAD" });
+                    if (res.ok) {
+                        navigate(newPath);
+                        return;
+                    }
+                    // Plan B: si en inglés lleva -en (como higurashi-en.md)
+                    if (targetLang === "en") {
+                        const altEnPath = newPath.replace(/(\/?)$/, "-en$1");
+                        const resEn = await fetch(altEnPath, { method: "HEAD" });
+                        if (resEn.ok) {
+                            navigate(altEnPath);
+                            return;
+                        }
+                    }
+                    navigate(`/${targetLang}/`);
+                } catch {
+                    navigate(newPath);
+                }
+            } else {
+                navigate(`/${targetLang}/`);
+            }
         }
     });
 </script>
