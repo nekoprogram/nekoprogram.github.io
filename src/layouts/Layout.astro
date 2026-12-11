@@ -17,12 +17,13 @@ const pageImage = frontmatter?.coverImage || "/img/nekoprogram.jpeg";
 
 const rssPath = `${lang}/rss.xml`;
 const rssHref = Astro.site ? new URL(rssPath, Astro.site).href : `/${rssPath}`;
-const rssTitle = {
-    ca: "Canal RSS del blog de Nekoprogram",
-    en: "Nekoprogram Blog RSS",
-    es: "Canal RSS del blog de Nekoprogram",
-    ja: "NekoprogramブログのRSS",
-}[lang as "ca" | "en" | "es" | "ja"] || "Canal RSS del blog de Nekoprogram";
+const rssTitle =
+    {
+        ca: "Canal RSS del blog de Nekoprogram",
+        en: "Nekoprogram Blog RSS",
+        es: "Canal RSS del blog de Nekoprogram",
+        ja: "NekoprogramブログのRSS",
+    }[lang as "ca" | "en" | "es" | "ja"] || "Canal RSS del blog de Nekoprogram";
 
 // 2. Definimos los textos para cada idioma
 const translations = {
@@ -32,12 +33,13 @@ const translations = {
         pageLabel: "Nekoprogram Official Website",
         poweredBy: "Powered by",
         language: "Language",
-        imageAlt: "A girl wearing a pink kigurumi, sitting at her computer with a drink.",
+        imageAlt:
+            "A girl wearing a pink kigurumi, sitting at her computer with a drink.",
         mainSite: "Main website:",
         rights: "All rights reserved.",
         copyrightNotice:
             "All anime images belong to their respective owners and copyright holders and are used for informational and fan-related purposes only.",
-        alsoIn: "Also in",
+        alsoIn: "Mirrors:",
     },
     es: {
         siteTitle: "Blog de Nekoprogram",
@@ -45,12 +47,13 @@ const translations = {
         pageLabel: "Nekoprogram Sitio web oficial",
         poweredBy: "Desarrollado con",
         language: "Idioma",
-        imageAlt: "Una chica con un kigurumi rosa sentada frente a su ordenador con una bebida.",
+        imageAlt:
+            "Una chica con un kigurumi rosa sentada frente a su ordenador con una bebida.",
         mainSite: "Sitio web principal:",
         rights: "Todos los derechos reservados.",
         copyrightNotice:
             "Todas las imágenes de anime pertenecen a sus respectivos dueños y titulares de derechos de autor y se utilizan únicamente con fines informativos y relacionados con fans.",
-        alsoIn: "También en",
+        alsoIn: "Mirrors:",
     },
     ja: {
         siteTitle: "Nekoprogram ブログ",
@@ -58,25 +61,27 @@ const translations = {
         pageLabel: "Nekoprogram公式サイト",
         poweredBy: "Powered by",
         language: "言語",
-        imageAlt: "ピンクの着ぐるみを着た女の子が、飲み物を置いてパソコンの前に座っています。",
-        mainSite: "メインウェブサイト:",
+        imageAlt:
+            "ピンクの着ぐるみを着た女の子が、飲み物を置いてパソコンの前に座っています。",
+        mainSite: "メインサイト:",
         rights: "All rights reserved.",
         copyrightNotice:
             "すべてのアニメ画像はそれぞれの所有者および著作権者に帰属し、情報提供およびファン関連の目的のみに使用されます。",
-        alsoIn: "また、",
+        alsoIn: "ミラー:",
     },
     ca: {
         siteTitle: "Blog de Nekoprogram",
         siteDescription: "El blog personal de Nekoprogram",
-        pageLabel: "Nekoprogram Sitio web oficial",
+        pageLabel: "Nekoprogram Lloc web oficial",
         poweredBy: "Amb tecnologia",
         language: "Idioma",
-        imageAlt: "Una noia amb un pijama kigurumi rosa seu davant de l'ordinador amb una beguda.",
+        imageAlt:
+            "Una noia amb un pijama kigurumi rosa seu davant de l'ordinador amb una beguda.",
         mainSite: "Lloc web principal:",
         rights: "Tots els drets reservats.",
         copyrightNotice:
             "Totes les imatges d'anime pertanyen als seus respectius propietaris i titulars dels drets d'autor i s'utilitzen únicament amb finalitats informatives i relacionades amb fans.",
-        alsoIn: "També a",
+        alsoIn: "Mirrors:",
     },
 };
 
@@ -108,15 +113,12 @@ const t = translations[lang as keyof typeof translations] || translations.ca;
             href="/img/nekoprogram.jpeg"
             type="image/x-icon"
         />
-
+        <link href="https://nekoprogram.cat" rel="me" />
         <link href="https://nekoprogram.nekoweb.org/" rel="me" />
         <link href="https://nekoprogram.neocities.org/" rel="me" />
         <link href="https://misskey.social/@Mekoprogram" rel="me" />
         <link href="https://tkz.one/@nekoprogram" rel="me" />
-        <meta
-            property="og:title"
-            content={frontmatter?.title || t.siteTitle}
-        />
+        <meta property="og:title" content={frontmatter?.title || t.siteTitle} />
         <meta
             property="og:description"
             content={frontmatter?.description || t.siteDescription}
@@ -126,65 +128,86 @@ const t = translations[lang as keyof typeof translations] || translations.ca;
 
         <meta property="og:image" content={new URL(pageImage, Astro.site)} />
         <meta name="twitter:card" content="summary_large_image" />
-        <link rel="alternate" type="application/rss+xml" title={rssTitle} href={rssHref} />
+        <link
+            rel="alternate"
+            type="application/rss+xml"
+            title={rssTitle}
+            href={rssHref}
+        />
         <ClientRouter />
     </head>
     <body>
         <main class="share-tech-mono-regular">
             <header>
-                 <div id="title-container">
+                <div id="title-container">
                     <h1>Nekoprogram</h1>
                     <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;">
-                         <h4 style="margin: 0;">{t.pageLabel}</h4>
+                        <h4 style="margin: 0;">{t.pageLabel}</h4>
                         <h5 style="margin: 0; display: inline-flex; align-items: center; gap: 4px; font-weight: normal;">
-                             {t.poweredBy}
+                            {t.poweredBy}
                             <Icon name="simple-icons:astro" />
                             <a
                                 href="https://astro.build/"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                            >Astro</a>
+                            >
+                                Astro
+                            </a>
                         </h5>
                     </div>
                     <label class="language-selector">
                         <span>{t.language}</span>
                         <select id="language-selector">
-                            <option value="/ca/" selected={lang === "ca"}>Català</option>
-                            <option value="/en/" selected={lang === "en"}>English</option>
-                            <option value="/ja/" selected={lang === "ja"}>日本語</option>
-                            <option value="/es/" selected={lang === "es"}>Español</option>
+                            <option value="/ca/" selected={lang === "ca"}>
+                                Català
+                            </option>
+                            <option value="/en/" selected={lang === "en"}>
+                                English
+                            </option>
+                            <option value="/ja/" selected={lang === "ja"}>
+                                日本語
+                            </option>
+                            <option value="/es/" selected={lang === "es"}>
+                                Español
+                            </option>
                         </select>
                     </label>
-                    
-                    <p class="main-site-notice">
+
+                     <p class="main-site-notice">
                         {t.mainSite}{" "}
+                        <a
+                            id="cat-link"
+                            href="https://nekoprogram.cat"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >nekoprogram.cat 🌐</a>{" "}
+                        {t.alsoIn}{" "}
                         <a
                             id="nekoweb-link"
                             href="https://nekoprogram.nekoweb.org"
                             target="_blank"
                             rel="noopener noreferrer"
-                        >nekoprogram.nekoweb.org 🌐</a>{" "}
-                        {t.alsoIn}{" "}
+                        >nekoprogram.nekoweb.org</a> /{" "}
                         <a
                             id="neocities-link"
                             href="https://nekoprogram.neocities.org"
                             target="_blank"
                             rel="noopener noreferrer"
-                        >nekoprogram.neocities.org 🌐</a>
+                        >nekoprogram.neocities.org</a>
                     </p>
                 </div>
 
-                <img
-                    src="/img/nekoprogram.jpeg"
-                    alt={t.imageAlt}
-                />
+                <img src="/img/nekoprogram.jpeg" alt={t.imageAlt} />
             </header>
 
             <slot />
 
             <footer>
                 <p>
-                    &copy; Nekoprogram <span>{currentYear} {t.rights}</span>
+                    &copy; Nekoprogram{" "}
+                    <span>
+                        {currentYear} {t.rights}
+                    </span>
                     <!-- Texto dinámico -->
                 </p>
                 <p>
@@ -200,7 +223,10 @@ const t = translations[lang as keyof typeof translations] || translations.ca;
 <script>
     document.addEventListener("change", (event) => {
         const target = event.target;
-        if (target instanceof HTMLSelectElement && target.id === "language-selector") {
+        if (
+            target instanceof HTMLSelectElement &&
+            target.id === "language-selector"
+        ) {
             window.location.href = target.value;
         }
     });
