@@ -231,8 +231,15 @@ const t = translations[lang as keyof typeof translations] || translations.ca;
             const targetLang = target.value;
             const currentPath = window.location.pathname;
 
+            if (targetLang === "ca" && currentPath === "/") {
+                return;
+            }
+
             // 1. Cambia la carpeta de idioma (/ca/ -> /en/)
             let newPath = currentPath.replace(/^\/(ca|en|es|ja)(\/|$)/, `/${targetLang}$2`);
+            if (targetLang === "ca" && newPath === "/ca/") {
+                newPath = "/";
+            }
 
             // 2. Si estamos dentro de un post de /blog/ o una ficha de /anime/ (no en el índice)
             if (/^\/(ca|en|es|ja)\/(blog|anime)\/[^/]+/.test(newPath)) {
