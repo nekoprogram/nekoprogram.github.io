@@ -12,8 +12,21 @@ const lang = Astro.currentLocale || Astro.params.lang || "ca";
 const { frontmatter, entry } = Astro.props;
 const atUri = frontmatter?.atUri || entry?.data?.atUri;
 const fediverseCreator =
-    frontmatter?.fediverseCreator || "@nekoprogram@tkz.one";
-const pageImage = frontmatter?.coverImage || "/img/nekoprogram.jpeg";
+    frontmatter?.fediverseCreator ||
+    entry?.data?.fediverseCreator ||
+    "@nekoprogram@tkz.one";
+const coverImage =
+    frontmatter?.coverImage || entry?.data?.coverImage;
+const pageImage = coverImage
+    ? (coverImage.startsWith("http")
+        ? coverImage
+        : coverImage.startsWith("/")
+            ? coverImage
+            : `/img/${coverImage}`)
+    : "/img/nekoprogram.jpeg";
+const pageImageHref = Astro.site
+    ? new URL(pageImage, Astro.site).href
+    : pageImage;
 
 const rssPath = `${lang}/rss.xml`;
 const rssHref = Astro.site ? new URL(rssPath, Astro.site).href : `/${rssPath}`;
@@ -94,6 +107,11 @@ const translations = {
 
 // 3. Elegimos el texto correcto según el idioma actual
 const t = translations[lang as keyof typeof translations] || translations.ca;
+const pageTitle = frontmatter?.title || entry?.data?.title || t.siteTitle;
+const pageDescription =
+    frontmatter?.description ||
+    entry?.data?.description ||
+    t.siteDescription;
 ---
 
 <!doctype html>
@@ -102,12 +120,16 @@ const t = translations[lang as keyof typeof translations] || translations.ca;
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>{frontmatter?.title || t.siteTitle}</title>
+        <title>{pageTitle}</title>
 
         <!-- ETIQUETA DEL FEDIVERSO -->
         <meta name="fediverse:creator" content={fediverseCreator} />
         <!--  ETIQUETA DE BLUESKY DEFINITIVA (¡Añade esta línea!) -->
         {atUri && <link rel="site.standard.document" href={atUri} />}
+        <link
+            rel="site.standard.publication"
+            href="at://did:plc:osxkkjbh7ownrbtkoo2lqlmf/site.standard.publication/3mqws3rspy624"
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
@@ -140,15 +162,15 @@ const t = translations[lang as keyof typeof translations] || translations.ca;
             hreflang="x-default"
             href={Astro.site ? new URL("/ca/", Astro.site).href : "/ca/"}
         />
-        <meta property="og:title" content={frontmatter?.title || t.siteTitle} />
+        <meta property="og:title" content={pageTitle} />
         <meta
             property="og:description"
-            content={frontmatter?.description || t.siteDescription}
+            content={pageDescription}
         />
         <meta property="og:type" content="article" />
         <meta property="og:url" content={Astro.url} />
 
-        <meta property="og:image" content={new URL(pageImage, Astro.site)} />
+        <meta property="og:image" content={pageImageHref} />
         <meta name="twitter:card" content="summary_large_image" />
         <link
             rel="alternate"

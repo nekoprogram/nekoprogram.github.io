@@ -8,7 +8,7 @@ tags:
   - news
 lang: ja
 fediverseCreator: '@nekoprogram@tkz.one'
-coverImage: /Umineko_2026_PV_Announced.jpg
+coverImage: Umineko_2026_PV_Announced.jpg
 atUri: at://did:plc:osxkkjbh7ownrbtkoo2lqlmf/site.standard.document/3n3r4v3arek2w
 ---
 

@@ -1,8 +1,19 @@
 {
   "$schema": "https://tangled.org/stevedylan.dev/sequoia/raw/main/sequoia.schema.json",
   "siteUrl": "https://nekoprogram.cat",
-  "contentDir": "./",
+  "contentDir": "./src/content/blog",
+  "imagesDir": "./src/content/blog",
   "outputDir": "./dist",
   "publicationUri": "at://did:plc:osxkkjbh7ownrbtkoo2lqlmf/site.standard.publication/3mqws3rspy624",
+  "publicDir": "./public",
+  "pathTemplate": "/{lang}/blog/{slug}",
+  "bluesky": {
+    "enabled": true,
+    "maxAgeDays": 30
+  },
+  "frontmatter": {
+    "publishDate": "date",
+    "coverImage": "coverImage"
+  },
   "publishContent": true
 }

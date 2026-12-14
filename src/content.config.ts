@@ -13,6 +13,8 @@ const blogCollection = defineCollection({
     description: z.string(),
     tags: z.array(z.string()),
     lang: z.string(),
+    coverImage: z.string().optional(),
+    fediverseCreator: z.string().optional(),
     atUri: z.string().optional(),
   }),
 });

@@ -5,7 +5,7 @@ date: 2026-06-21
 tags: ["anime", "higurashi", "news"]
 lang: "ca"
 fediverseCreator: "@nekoprogram@tkz.one"
-coverImage: "/Higurashi_2026.webp"
+coverImage: "Higurashi_2026.webp"
 ---
 
 Bones notícies per als fans del misteri i l'horror! S'ha confirmat oficialment un nou projecte d'anime de la franquícia Higurashi.

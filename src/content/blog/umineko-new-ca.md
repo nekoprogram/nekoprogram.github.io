@@ -5,7 +5,7 @@ date: 2026-12-03
 tags: ["anime", "umineko", "news"]
 lang: "ca"
 fediverseCreator: "@nekoprogram@tkz.one"
-coverImage: "/Umineko_2026_PV_Announced.jpg"
+coverImage: "Umineko_2026_PV_Announced.jpg"
 ---
 
 # Disset anys després: s'acosta un nou anime de Umineko no Naku Koro ni

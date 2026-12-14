@@ -5,7 +5,7 @@ date: 2026-06-21
 tags: ["anime", "higurashi", "news"]
 lang: "es"
 fediverseCreator: "@nekoprogram@tkz.one"
-coverImage: "/Higurashi_2026.webp"
+coverImage: "Higurashi_2026.webp"
 atUri: "at://did:plc:osxkkjbh7ownrbtkoo2lqlmf/site.standard.document/3mqu2a3hbhz2a"
 ---
 ¡Grandes noticias para los fans del misterio y el horror! Se ha anunciado oficialmente una nueva producción...

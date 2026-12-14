@@ -1,4 +1,3 @@
-
 ---
 title: "New Umineko Anime Series Announced!"
 description: "Welcome to Rokkenjima once again. A brand new animated project has been confirmed for the Umineko franchise."
@@ -6,7 +5,7 @@ date: 2026-12-03
 tags: ["anime", "umineko", "news"]
 lang: "en"
 fediverseCreator: "@nekoprogram@tkz.one"
-coverImage: "/Umineko_2026_PV_Announced.jpg"  
+coverImage: "Umineko_2026_PV_Announced.jpg"
 
 ---
 

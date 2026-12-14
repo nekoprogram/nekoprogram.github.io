@@ -1,4 +1,3 @@
-
 ---
 title: "¡Nueva Serie Anime Umineko Aunciada!"
 description: "Bienvenido de nuevo a Rokkenjimma"
@@ -6,7 +5,7 @@ date: 2026-12-03
 tags: ["anime", "umineko", "news"]
 lang: "es"
 fediverseCreator: "@nekoprogram@tkz.one"
-coverImage: "/Umineko_2026_PV_Announced.jpg"  
+coverImage: "Umineko_2026_PV_Announced.jpg"
 
 ---
 
