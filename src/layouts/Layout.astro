@@ -24,7 +24,14 @@ const rssTitle =
         es: "Canal RSS del blog de Nekoprogram",
         ja: "NekoprogramブログのRSS",
     }[lang as "ca" | "en" | "es" | "ja"] || "Canal RSS del blog de Nekoprogram";
+const canonicalPath = Astro.url.pathname;
+const canonicalHref = Astro.site
+    ? new URL(canonicalPath, Astro.site).href
+    : canonicalPath;
 
+const locales = ["ca", "en", "es", "ja"] as const;
+const currentPathWithoutLang =
+    Astro.url.pathname.replace(/^\/(ca|en|es|ja)(?=\/|$)/, "") || "/";
 // 2. Definimos los textos para cada idioma
 const translations = {
     en: {
@@ -120,6 +127,19 @@ const t = translations[lang as keyof typeof translations] || translations.ca;
         <link href="https://tkz.one/@nekoprogram" rel="me" />
         <link href="https://threads.com/@nekoprogram" rel="me" />
         <link href="https://threads.net/@nekoprogram" rel="me" />
+        <link rel="canonical" href={canonicalHref} />
+        {locales.map((l) => {
+            const localizedPath = `/${l}${currentPathWithoutLang === "/" ? "/" : currentPathWithoutLang}`;
+            const href = Astro.site
+                ? new URL(localizedPath, Astro.site).href
+                : localizedPath;
+            return <link rel="alternate" hreflang={l} href={href} />;
+        })}
+        <link
+            rel="alternate"
+            hreflang="x-default"
+            href={Astro.site ? new URL("/ca/", Astro.site).href : "/ca/"}
+        />
         <meta property="og:title" content={frontmatter?.title || t.siteTitle} />
         <meta
             property="og:description"
@@ -175,27 +195,34 @@ const t = translations[lang as keyof typeof translations] || translations.ca;
                         </select>
                     </label>
 
-                     <p class="main-site-notice">
+                    <p class="main-site-notice">
                         {t.mainSite}{" "}
                         <a
                             id="cat-link"
                             href="https://nekoprogram.cat"
                             target="_blank"
                             rel="noopener noreferrer"
-                        >nekoprogram.cat 🌐</a>{" "}
+                        >
+                            nekoprogram.cat 🌐
+                        </a>{" "}
                         {t.alsoIn}{" "}
                         <a
                             id="nekoweb-link"
                             href="https://nekoprogram.nekoweb.org"
                             target="_blank"
                             rel="noopener noreferrer"
-                        >nekoprogram.nekoweb.org</a> /{" "}
+                        >
+                            nekoprogram.nekoweb.org
+                        </a>{" "}
+                        /{" "}
                         <a
                             id="neocities-link"
                             href="https://nekoprogram.neocities.org"
                             target="_blank"
                             rel="noopener noreferrer"
-                        >nekoprogram.neocities.org</a>
+                        >
+                            nekoprogram.neocities.org
+                        </a>
                     </p>
                 </div>
 
@@ -233,22 +260,22 @@ const t = translations[lang as keyof typeof translations] || translations.ca;
             const targetLang = target.value;
             const currentPath = window.location.pathname;
 
-            if (targetLang === "ca" && currentPath === "/") {
-                return;
-            }
+           
 
             // 1. Cambia la carpeta de idioma (/ca/ -> /en/)
-            let newPath = currentPath.replace(/^\/(ca|en|es|ja)(\/|$)/, `/${targetLang}$2`);
-            if (targetLang === "ca" && newPath === "/ca/") {
-                newPath = "/";
-            }
+            let newPath = currentPath.replace(
+                /^\/(ca|en|es|ja)(\/|$)/,
+                `/${targetLang}$2`,
+            );
+             
 
             // 2. Si estamos dentro de un post de /blog/ o una ficha de /anime/ (no en el índice)
             if (/^\/(ca|en|es|ja)\/(blog|anime)\/[^/]+/.test(newPath)) {
                 const baseSlug = newPath.replace(/-(ca|en|es|ja)(\/?)$/, "$2");
-                newPath = targetLang === "en"
-                    ? baseSlug
-                    : baseSlug.replace(/(\/?)$/, `-${targetLang}$1`);
+                newPath =
+                    targetLang === "en"
+                        ? baseSlug
+                        : baseSlug.replace(/(\/?)$/, `-${targetLang}$1`);
             }
 
             if (newPath !== currentPath) {
@@ -261,7 +288,9 @@ const t = translations[lang as keyof typeof translations] || translations.ca;
                     // Plan B: si en inglés lleva -en (como higurashi-en.md)
                     if (targetLang === "en") {
                         const altEnPath = newPath.replace(/(\/?)$/, "-en$1");
-                        const resEn = await fetch(altEnPath, { method: "HEAD" });
+                        const resEn = await fetch(altEnPath, {
+                            method: "HEAD",
+                        });
                         if (resEn.ok) {
                             navigate(altEnPath);
                             return;
