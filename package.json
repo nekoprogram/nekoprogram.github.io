@@ -10,6 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "sequoia:dry-run": "sequoia publish --dry-run",
     "sequoia:publish": "sequoia publish && npm run build && sequoia inject"
   },
   "dependencies": {
