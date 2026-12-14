@@ -1,11 +1,15 @@
 ---
-title: "New Higurashi Anime Series Announced!"
-description: "The cicadas cry once again. A brand new animated project has been confirmed for the Higurashi franchise."
-date: 2026-06-21
-tags: ["anime", "higurashi", "news"]
-lang: "en"
-fediverseCreator: "@nekoprogram@tkz.one"
-coverImage: "Higurashi_2026.webp"
+title: New Higurashi Anime Series Announced!
+description: The cicadas cry once again. A brand new animated project has been confirmed for the Higurashi franchise.
+date: '2026-06-21'
+tags:
+  - anime
+  - higurashi
+  - news
+lang: en
+fediverseCreator: '@nekoprogram@tkz.one'
+coverImage: Higurashi_2026.webp
+atUri: at://did:plc:osxkkjbh7ownrbtkoo2lqlmf/site.standard.document/3n4mu34xnbp2b
 ---
 Exciting news for horror and mystery fans! A new anime project for Higurashi has been officially confirmed...
 ![New Visual Higurashi](./Higurashi_2026.webp)
