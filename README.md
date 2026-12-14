@@ -1,47 +1,59 @@
-# Astro Starter Kit: Basics
+# Nekoprogram Website
+
+Source code for the official Nekoprogram website, built with Astro.
+
+**Website:** https://nekoprogram.cat
+
+## Features
+
+- Multilingual pages in Catalan, Spanish, English, and Japanese
+- Blog posts written in Markdown
+- Anime content collection
+- RSS feeds and sitemap
+- Static deployment through GitHub Pages
+
+## Development
+
+Requirements:
+
+- Node.js 22.12 or newer
+- npm
+
+Install dependencies:
 
 ```sh
-npm create astro@latest -- --template basics
+npm install
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Start the local development server:
 
-## 🚀 Project Structure
+```sh
+npm run dev
+```
 
-Inside of your Astro project, you'll see the following folders and files:
+The site is available at `http://localhost:4321/` by default.
+
+## Commands
+
+| Command | Action |
+| :-- | :-- |
+| `npm run dev` | Start the local development server |
+| `npm run build` | Build the production site into `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run astro ...` | Run Astro CLI commands |
+
+## Project Structure
 
 ```text
 /
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
+├── public/              # Static files and public images
+├── src/
+│   ├── assets/          # Source-managed images
+│   ├── components/      # Reusable Astro components
+│   ├── content/         # Blog and anime Markdown collections
+│   ├── layouts/         # Shared page layouts
+│   ├── pages/           # Routes and localized pages
+│   └── styles/          # Global and page styles
+├── astro.config.mjs     # Astro and internationalization configuration
 └── package.json
 ```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
