@@ -182,9 +182,9 @@ const pageDescription =
     </head>
     <body>
         <main class="share-tech-mono-regular">
-            <header>
+            <header class="h-card">
                 <div id="title-container">
-                    <h1>Nekoprogram</h1>
+                    <h1 class="p-name">Nekoprogram</h1>
                     <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;">
                         <h4 style="margin: 0;">{t.pageLabel}</h4>
                         <h5 style="margin: 0; display: inline-flex; align-items: center; gap: 4px; font-weight: normal;">
@@ -221,9 +221,10 @@ const pageDescription =
                         {t.mainSite}{" "}
                         <a
                             id="cat-link"
+                            class="u-url"
                             href="https://nekoprogram.cat"
                             target="_blank"
-                            rel="noopener noreferrer"
+                            rel="me noopener noreferrer"
                         >
                             nekoprogram.cat 🌐
                         </a>{" "}
@@ -248,7 +249,7 @@ const pageDescription =
                     </p>
                 </div>
 
-                <img src="/img/nekoprogram.jpeg" alt={t.imageAlt} />
+                <img class="u-photo" src="/img/nekoprogram.jpeg" alt={t.imageAlt} />
             </header>
 
             <slot />
