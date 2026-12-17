@@ -35,7 +35,7 @@ const t = ui[lang as keyof typeof ui] || ui.en;
 ---
 
 <Layout title={entry.data.title} entry={entry}>
-  <article>
+  <article class="h-entry">
     <!-- Corregido: Ahora vuelve al inicio localizado de su propio idioma sin disparar el refresh duro -->
     <a href={`/${lang}/`} class="back-link">
       <svg
@@ -53,9 +53,13 @@ const t = ui[lang as keyof typeof ui] || ui.en;
       {t.back}
     </a>
 
-    <h1>{entry.data.title}</h1>
+    <h1 class="p-name">{entry.data.title}</h1>
+    <a class="u-url" href={Astro.url.href} hidden></a>
+    <a class="p-author h-card" href="https://nekoprogram.cat" hidden>
+      <span class="p-name">Nekoprogram</span>
+    </a>
     
-    <p class="fecha">
+    <time class="dt-published fecha" datetime={entry.data.date.toISOString()}>
       {
         entry.data.date.toLocaleDateString(t.format, {
           year: "numeric",
@@ -63,18 +67,18 @@ const t = ui[lang as keyof typeof ui] || ui.en;
           day: "numeric",
         })
       }
-    </p>
+    </time>
 
     <!-- Corregido: Las etiquetas ahora apuntan a la ruta localizada /[lang]/tags/... -->
     <div class="tag-container" style="margin-top: 12px;">
       {entry.data.tags.map((tag: string) => (
-        <a href={`/${lang}/tags/${tag}`} class="tag">#{tag}</a>
+        <a href={`/${lang}/tags/${tag}`} class="tag p-category">#{tag}</a>
       ))}
     </div>
 
     <hr />
 
-    <div class="markdown-content">
+    <div class="markdown-content e-content">
       <Content />
     </div>
   </article>

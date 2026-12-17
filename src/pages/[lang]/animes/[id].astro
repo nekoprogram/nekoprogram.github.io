@@ -39,26 +39,30 @@ const backLabels = {
 ---
 
 <Layout title={entry.data.title}>
-  <article style="max-width: 800px; margin: 0 auto; padding: 20px;">
+  <article class="h-entry" style="max-width: 800px; margin: 0 auto; padding: 20px;">
     <a href={`/${lang}/animes`} style="display: inline-flex; align-items: center; text-decoration: none; color: #888; margin-bottom: 20px;">
       ← {backLabels[lang as keyof typeof backLabels] || backLabels.ca}
     </a>
 
-    <h1>{entry.data.title}</h1>
+    <h1 class="p-name">{entry.data.title}</h1>
+    <a class="u-url" href={Astro.url.href} hidden></a>
+    <a class="p-author h-card" href="https://nekoprogram.cat" hidden>
+      <span class="p-name">Nekoprogram</span>
+    </a>
     
     {/* Pintamos las etiquetas del anime si las tiene configuradas */}
     {entry.data.tags && (
       <div class="tag-container" style="margin-bottom: 30px; display: flex; gap: 10px; flex-wrap: wrap;">
         {entry.data.tags.map((tag: string) => ( // <-- Tipamos el tag como 'string'
           // Enlace de etiquetas corregido con el idioma dinámico
-          <a href={`/${lang}/tags/${tag}`} style="padding: 4px 8px; background: #222; border-radius: 4px; text-decoration: none; color: #eee; font-size: 0.9em;">
+          <a href={`/${lang}/tags/${tag}`} class="p-category" style="padding: 4px 8px; background: #222; border-radius: 4px; text-decoration: none; color: #eee; font-size: 0.9em;">
             #{tag}
           </a>
         ))}
       </div>
     )}
 
-    <div class="markdown-content">
+    <div class="markdown-content e-content">
       <Content />
     </div>
   </article>

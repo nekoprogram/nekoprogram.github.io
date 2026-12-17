@@ -88,10 +88,10 @@ const coverAlt = {
         <h1 class="cyber-title">{t.title}</h1>
         <p class="subtitle">{t.subtitle}</p>
 
-        <div class="grid-animes">
+        <div class="grid-animes h-feed">
             {
                 animesConContenido.map(({ anime, Content }) => (
-                    <section class="anime-card">
+                    <article class="anime-card h-entry">
                         {/* Usamos el componente <Image /> nativo de Astro para procesar los assets locales */}
                         {anime.data.image && (
                             <Image
@@ -103,7 +103,8 @@ const coverAlt = {
                             />
                         )}
                         <header class="card-header">
-                            <h2>{anime.data.title}</h2>
+                            <h2 class="p-name">{anime.data.title}</h2>
+                            <a class="u-url" href={`/${lang}/animes/${anime.id}`} hidden></a>
                             {anime.data.malsId &&
                                 anime.data.malsId.length > 0 && (
                                     <a
@@ -121,18 +122,18 @@ const coverAlt = {
                             {anime.data.tags.map((tag: string) => (
                                 <a
                                     href={`/${lang}/tags/${tag}`}
-                                    class="anime-tag"
+                                    class="anime-tag p-category"
                                 >
                                     #{tag}
                                 </a>
                             ))}
                         </div>
 
-                        <div class="sinopsis-content">
+                        <div class="sinopsis-content e-content">
                             <h4 class="sinopsis-title">{synopsisLabel}</h4>
                             <Content />
                         </div>
-                    </section>
+                    </article>
                 ))
             }
         </div>
